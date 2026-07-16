@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Clubhouse Table Booking</title>
+  </head>
+  <body>
+    <h1>Clubhouse Table Booking</h1>
+    <p>Book one or more tables across 3 table types for a specific night.</p>
+
+    {% if message %}
+    <p><strong>{{ message }}</strong></p>
+    {% endif %}
+    {% if error %}
+    <p><strong>Error: {{ error }}</strong></p>
+    {% endif %}
+
+    <form method="post">
+      <label>
+        Name
+        <input name="name" required />
+      </label>
+      <br />
+      <label>
+        Contact
+        <input name="contact" required />
+      </label>
+      <br />
+      <label>
+        Date
+        <input type="date" name="play_date" required />
+      </label>
+      <br />
+
+      {% for table_type in table_types %}
+      <label>
+        {{ table_type|capitalize }} tables
+        <input type="number" min="0" name="{{ table_type }}" value="0" />
+      </label>
+      <br />
+      {% endfor %}
+
+      <button type="submit">Submit booking</button>
+    </form>
+
+    <h2>Current bookings</h2>
+    <ul>
+      {% for booking in bookings %}
+      <li>
+        {{ booking.play_date }} - {{ booking.name }} ({{ booking.contact }}):
+        strategy={{ booking.table_counts['strategy'] }},
+        rpg={{ booking.table_counts['rpg'] }},
+        tcg={{ booking.table_counts['tcg'] }}
+      </li>
+      {% else %}
+      <li>No bookings yet.</li>
+      {% endfor %}
+    </ul>
+  </body>
+</html>
